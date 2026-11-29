@@ -791,3 +791,10 @@
 # zero clicks, so there was no equity to protect.
 /commercial-real-estate-loans/articles/dscr-loan-vs-conventional-mortgage/  /dscr-loans/articles/dscr-loan-vs-conventional-mortgage/  301
 /commercial-real-estate-loans/articles/dscr-rental-loans-real-estate-investors/  /dscr-loans/articles/dscr-rental-loans-real-estate-investors/  301
+
+# 100% owner-occupied CRE article consolidated into the SBA 100% page (C-205).
+# Its core claims were out of date ("no single lender funds 100%", 2-year seller
+# standby; current SOP: full-term standby, max half of the required injection)
+# and it competed with /sba-100-percent-financing.html. 0 Google clicks ever.
+/commercial-real-estate-loans/articles/100-percent-financing-owner-occupied-commercial-real-estate/  /sba-100-percent-financing.html  301
+/commercial-real-estate-loans/articles/100-percent-financing-owner-occupied-commercial-real-estate  /sba-100-percent-financing.html  301
