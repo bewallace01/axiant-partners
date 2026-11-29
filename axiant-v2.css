@@ -603,8 +603,11 @@ a{color:inherit}
 .prose li{margin-bottom:var(--s2)}
 .prose h3{font-size:var(--t-lg);margin:var(--s6) 0 var(--s3);color:var(--ink)}
 .prose strong{color:var(--ink)}
-.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-.prose a:hover{color:var(--accent-600)}
+/* Text links only: without the exclusion this beats .btn-primary and the
+   button label turns accent-on-accent (blank button). :where() keeps the
+   specificity at .prose a so other link rules still win as before. */
+.prose a:where(:not(.btn-primary):not(.btn-secondary)){color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.prose a:where(:not(.btn-primary):not(.btn-secondary)):hover{color:var(--accent-600)}
 
 /* image slot inside a .card - no negative margins, so it is safe whatever
    padding .card carries */
@@ -642,8 +645,8 @@ a{color:inherit}
 .callout .eyebrow{color:#8ecbf0;margin-bottom:var(--s3)}
 .callout .prose > p:first-child{color:#fff;font-size:var(--t-md);line-height:1.6}
 .callout .prose strong{color:#fff}
-.callout .prose a{color:#8ecbf0;text-decoration-color:rgba(142,203,240,.5)}
-.callout .prose a:hover{color:#fff}
+.callout .prose a:where(:not(.btn-primary):not(.btn-secondary)){color:#8ecbf0;text-decoration-color:rgba(142,203,240,.5)}
+.callout .prose a:where(:not(.btn-primary):not(.btn-secondary)):hover{color:#fff}
 .callout .prose ul{padding-left:var(--s5)}
 .callout .prose li::marker{color:var(--tone,var(--accent))}
 
