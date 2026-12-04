@@ -1,4 +1,4 @@
-const CACHE_NAME = 'axiant-v17';
+const CACHE_NAME = 'axiant-v18';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

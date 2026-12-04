@@ -50,7 +50,13 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/faq.html</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axiantpartners.com/about.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -344,7 +350,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/sba-loans/articles/liquor-store-financing/</loc>
-    <lastmod>2026-06-01</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -566,7 +572,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/equipment-financing/articles/asphalt-paving-equipment-financing/</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -902,7 +908,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/equipment-financing/articles/laser-cutter-engraver-financing/</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1628,7 +1634,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/commercial-real-estate-loans/articles/100-percent-financing-owner-occupied-commercial-real-estate/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1862,7 +1868,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/commercial-bridge-loans/articles/bridge-loan-vs-heloc/</loc>
-    <lastmod>2026-04-28</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2612,7 +2618,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/industries.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2673,6 +2679,12 @@
   <url>
     <loc>https://axiantpartners.com/logistics-warehousing-business-financing.html</loc>
     <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://axiantpartners.com/liquor-store-financing.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3620,7 +3632,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/business-debt-consolidation.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3770,7 +3782,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/business-debt-settlement.html</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3998,7 +4010,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/commercial-marine-financing.html</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4118,7 +4130,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/commercial-truck-title-loan/articles/tow-truck-title-loan/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4788,6 +4800,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+<url>
+    <loc>https://axiantpartners.com/mca-debt-restructuring.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://axiantpartners.com/medical-equipment-financing.html</loc>
     <lastmod>2026-09-02</lastmod>
@@ -4862,7 +4880,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/personal-loan-vs-business-loan/</loc>
-    <lastmod>2026-04-28</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4934,7 +4952,7 @@
   </url>
   <url>
     <loc>https://axiantpartners.com/real-estate-secured-business-loan/articles/second-and-third-position-business-loans/</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
