@@ -3067,3 +3067,6 @@ header.efs-crumbhead{background:var(--surface);padding:0;margin:0;
 @media (max-width:680px){
   .blog-post-main table:not(.table-wrap table){display:block;max-width:100%;overflow-x:auto}
 }
+
+/* F-023: phone readability on equipment-for-sale pages: no text under 12px */
+@media (max-width:680px){.efs-eyebrow,.efs-fcard .fe,.efs-chip,.efs-cap,.efs-tbl thead th,.efs-est>label,.efs-est-row label,.efs-est-note,.efs-rr,.efs-note,.efs-hero-in .eb,.efs-jump .lbl,.efs-grouphead .pe,.efs-catseries{font-size:.75rem}}
