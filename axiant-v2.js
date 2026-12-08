@@ -121,8 +121,8 @@
 
   /* Clicks on any link to the application form, so button wording can be compared. */
   document.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest && e.target.closest('a[href*="match.html"]');
-    if (!link) return;
+    var link = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!link || !/^\/match(\.html)?$/.test(link.pathname || '')) return;
     var area = link.closest('.mobile-menu') ? 'menu'
       : link.closest('header') ? 'header'
       : link.closest('footer') ? 'footer'
