@@ -118,4 +118,19 @@
       transport_type: 'beacon'
     });
   });
+
+  /* Clicks on any link to the application form, so button wording can be compared. */
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest && e.target.closest('a[href*="match.html"]');
+    if (!link) return;
+    var area = link.closest('.mobile-menu') ? 'menu'
+      : link.closest('header') ? 'header'
+      : link.closest('footer') ? 'footer'
+      : 'page';
+    window.gtag('event', 'apply_cta_click', {
+      link_area: area,
+      link_text: (link.textContent || '').trim().slice(0, 60),
+      transport_type: 'beacon'
+    });
+  });
 })();
