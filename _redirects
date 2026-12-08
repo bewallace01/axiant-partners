@@ -495,16 +495,22 @@
 # 2026-12-08 S-004 batch 1: not indexed by Google (Crawled/Discovered - not indexed), 0 Google clicks 16 mo,
 # <=1 Bing click 24 mo, 0 Copilot citations 6 mo, 0 GA4 key events since 1/2025. Forced: stubs must never shadow these.
 /commercial-bridge-loans/articles/whats-holding-up-your-bridge-loan-funding/  /commercial-bridge-loans/articles/why-bridge-loan-timeline-keeps-slipping/  301!
+/commercial-bridge-loans/articles/whats-holding-up-your-bridge-loan-funding  /commercial-bridge-loans/articles/why-bridge-loan-timeline-keeps-slipping/  301!
 /commercial-bridge-loans/articles/whats-holding-up-your-bridge-loan-funding/index.html  /commercial-bridge-loans/articles/why-bridge-loan-timeline-keeps-slipping/  301!
 /logistics-warehousing-business-financing/working-capital-logistics-companies-cover-payroll-fuel-contract-delays/  /logistics-warehousing-business-financing.html  301!
+/logistics-warehousing-business-financing/working-capital-logistics-companies-cover-payroll-fuel-contract-delays  /logistics-warehousing-business-financing.html  301!
 /logistics-warehousing-business-financing/working-capital-logistics-companies-cover-payroll-fuel-contract-delays/index.html  /logistics-warehousing-business-financing.html  301!
 /business-line-of-credit/articles/red-flags-line-of-credit-offers/  /business-line-of-credit/articles/what-are-typical-business-line-of-credit-rates/  301!
+/business-line-of-credit/articles/red-flags-line-of-credit-offers  /business-line-of-credit/articles/what-are-typical-business-line-of-credit-rates/  301!
 /business-line-of-credit/articles/red-flags-line-of-credit-offers/index.html  /business-line-of-credit/articles/what-are-typical-business-line-of-credit-rates/  301!
 /business-term-loans/articles/term-loan-mistakes-cost-thousands/  /business-term-loans/articles/typical-business-term-loan-rates-2026/  301!
+/business-term-loans/articles/term-loan-mistakes-cost-thousands  /business-term-loans/articles/typical-business-term-loan-rates-2026/  301!
 /business-term-loans/articles/term-loan-mistakes-cost-thousands/index.html  /business-term-loans/articles/typical-business-term-loan-rates-2026/  301!
 /fix-and-flip/articles/fix-and-flip-loan-red-flags-points-fees-draw-schedule-prepayment/  /fix-and-flip/articles/fix-and-flip-loan-purchase-plus-rehab/  301!
+/fix-and-flip/articles/fix-and-flip-loan-red-flags-points-fees-draw-schedule-prepayment  /fix-and-flip/articles/fix-and-flip-loan-purchase-plus-rehab/  301!
 /fix-and-flip/articles/fix-and-flip-loan-red-flags-points-fees-draw-schedule-prepayment/index.html  /fix-and-flip/articles/fix-and-flip-loan-purchase-plus-rehab/  301!
 /fix-and-flip/articles/fix-and-flip-mistakes-to-avoid/  /fix-and-flip/articles/fix-and-flip-loan-first-time-flippers/  301!
+/fix-and-flip/articles/fix-and-flip-mistakes-to-avoid  /fix-and-flip/articles/fix-and-flip-loan-first-time-flippers/  301!
 /fix-and-flip/articles/fix-and-flip-mistakes-to-avoid/index.html  /fix-and-flip/articles/fix-and-flip-loan-first-time-flippers/  301!
 
 # Consolidated remaining dead equipment-financing tail + singletons -> section pillars
