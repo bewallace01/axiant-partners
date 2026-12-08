@@ -167,7 +167,7 @@ def build():
 <div class="prose">
 <h2 id="ready">Ready to see what the property qualifies for?</h2>
 <p>Send the address, the rent and the purchase price. We place DSCR loans nationwide and will tell you plainly whether the ratio works.</p>
-<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">Find My Match</a></p>
+<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">See My Options</a></p>
 </div>
 </div>
 </div>
