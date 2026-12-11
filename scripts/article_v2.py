@@ -231,7 +231,7 @@ def render(a, c, v, header, footer):
 {related}
 </ul>
 </div>
-<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">Find My Match</a></p>
+<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">See My Options</a></p>
 </div>
 </div>
 </section>
@@ -372,7 +372,7 @@ def build_hub(c, v, header, footer):
 <div class="prose">
 <h2 id="ready">{html.escape(c['hub_cta_h2'])}</h2>
 <p>{c['hub_cta_p']}</p>
-<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">Find My Match</a></p>
+<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">See My Options</a></p>
 </div>
 </div>
 </div>
