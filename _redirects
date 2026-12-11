@@ -812,3 +812,7 @@
 # zero clicks, so there was no equity to protect.
 /commercial-real-estate-loans/articles/dscr-loan-vs-conventional-mortgage/  /dscr-loans/articles/dscr-loan-vs-conventional-mortgage/  301
 /commercial-real-estate-loans/articles/dscr-rental-loans-real-estate-investors/  /dscr-loans/articles/dscr-rental-loans-real-estate-investors/  301
+
+# F-037 (Jerry OK 12/10): construction-equipment-financing-excavators-dozers never showed for "construction/heavy equipment financing" searches; 1 click, 41 impr in 90 days (GSC Sep 10-Dec 8). Folded into heavy-equipment-financing.
+/equipment-financing/articles/construction-equipment-financing-excavators-dozers/ /equipment-financing/articles/heavy-equipment-financing/ 301
+/equipment-financing/articles/construction-equipment-financing-excavators-dozers /equipment-financing/articles/heavy-equipment-financing/ 301
