@@ -84,6 +84,10 @@
 /SITE_AUDIT_FINDINGS_2026-08-02.md     /404.html  404!
 /social-media-calendar-week.txt        /404.html  404!
 /TITLE_CTR_FINDINGS_2026-08-02.md      /404.html  404!
+# 12/13 Jerry: take down PDFs that no page links to.
+/VendorIntegration.pdf                 /404.html  404!
+/Axiant_PrivacyPolicy_UPDATED.pdf      /404.html  404!
+/Axiant_TermsAndConditions_UPDATED.pdf /404.html  404!
 # Build tooling and scratch files at the repo root. Each needs its own rule for
 # the same reason the .md files do: the splat is trailing-only.
 /package.json                    /404.html  404!
