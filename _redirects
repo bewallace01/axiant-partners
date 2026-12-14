@@ -52,6 +52,38 @@
 /WORKING_CAPITAL_LOANS_SEO_REVIEW.md  /404.html  404!
 /WORKLOG.md                           /404.html  404!
 /referral-partner-brochure.md         /404.html  404!
+# 12/13 audit: internal docs, scripts and source files that were still served publicly.
+/_photo-manifest/*                     /404.html  404!
+/claude/*                             /404.html  404!
+/netlify/*                            /404.html  404!
+/AEO_NUMERIC_QUICK_ANSWERS_2026-08-14.md /404.html  404!
+/AUDIT_PART1_CRAWLABILITY_2026-08-03.md /404.html  404!
+/AUDIT_PART2_LINKING_2026-08-03.md     /404.html  404!
+/AUDIT_PART3_SCHEMA_2026-08-03.md      /404.html  404!
+/AUDIT_PART4_CONTENT_2026-08-03.md     /404.html  404!
+/AUDIT_PART5_DEMAND_2026-08-03.md      /404.html  404!
+/auto-body-translations.json           /404.html  404!
+/BREADCRUMBS_2026-08-02.md             /404.html  404!
+/CANNIBALIZATION_FINDINGS_2026-08-02.md /404.html  404!
+/COMMERCIAL_MORTGAGE_KEYWORD_STRATEGY_2026-08-01.md /404.html  404!
+/DEPLOY-BRIEF.md                       /404.html  404!
+/DSCR_CLUSTER_PLAN_2026-08-01.md       /404.html  404!
+/EQUIPMENT_TEMPLATING_2026-08-03.md    /404.html  404!
+/FAQ_ANSWER_PARITY_DROPPED_2026-08-02.md /404.html  404!
+/FAQ_DUPLICATE_MERGE_2026-08-02.md     /404.html  404!
+/NOT_INDEXED_FINDINGS_2026-08-02.md    /404.html  404!
+/ORPHAN_LINKS_2026-08-02.md            /404.html  404!
+/OVERHAUL_RPO_KEYWORD_RESEARCH_2026-08-13.md /404.html  404!
+/OVERNIGHT_PLAN_2026-08-01.md          /404.html  404!
+/PER_QUERY_PAGE_FINDINGS_2026-08-02.md /404.html  404!
+/reels-shorts-scripts.txt              /404.html  404!
+/REINDEX_QUEUE_2026-08-02.md           /404.html  404!
+/SCHEMA_TITLE_CONFLICT_2026-08-02.md   /404.html  404!
+/SEARCH_PERFORMANCE_FINDINGS_2026-08-02.md /404.html  404!
+/service-body-translations.json        /404.html  404!
+/SITE_AUDIT_FINDINGS_2026-08-02.md     /404.html  404!
+/social-media-calendar-week.txt        /404.html  404!
+/TITLE_CTR_FINDINGS_2026-08-02.md      /404.html  404!
 # Build tooling and scratch files at the repo root. Each needs its own rule for
 # the same reason the .md files do: the splat is trailing-only.
 /package.json                    /404.html  404!
