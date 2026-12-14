@@ -260,6 +260,16 @@ export default async (req) => {
     return Response.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
+  /* The visitor, as this function sees them. Used for the conversion events below
+     AND forwarded to the CRM, which stores them on the consent record a submission
+     carries (lib/consent/recordWebsiteConsent.ts there). The CRM trusts these two
+     headers only because this request also carries the intake key. */
+  const clientIp =
+    req.headers.get("x-nf-client-connection-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    null;
+  const clientUa = req.headers.get("user-agent") || null;
+
   /* Conversions are reported for completed applications only. Partial captures are
      people who typed a name and left; counting them would teach both optimisers to
      buy abandoners. The reference number doubles as the dedup key, so without one
@@ -278,11 +288,8 @@ export default async (req) => {
       eventId,
       eventTimeSeconds: Math.floor(Date.now() / 1000),
       cookies: parseCookies(req.headers.get("cookie")),
-      ip:
-        req.headers.get("x-nf-client-connection-ip") ||
-        (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
-        null,
-      userAgent: req.headers.get("user-agent") || null,
+      ip: clientIp,
+      userAgent: clientUa,
     };
     conversions = Promise.allSettled([sendMetaConversion(ctx), sendOpenAiConversion(ctx)]);
   }
@@ -305,7 +312,12 @@ export default async (req) => {
   try {
     res = await fetch(CRM_ENDPOINT, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-intake-key": key },
+      headers: {
+        "content-type": "application/json",
+        "x-intake-key": key,
+        ...(clientIp ? { "x-ax-client-ip": clientIp } : {}),
+        ...(clientUa ? { "x-ax-client-ua": clientUa.slice(0, 512) } : {}),
+      },
       body: JSON.stringify(body),
       // The CRM route declares maxDuration 30; give up before the function does so
       // a hung upstream returns a clean 504 rather than a platform timeout page.
