@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="ax-terms-version" content="2026-12-15">
 <link href="https://www.googletagmanager.com" rel="dns-prefetch"/>
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
 <meta content="#0d1f3c" name="theme-color"/>
@@ -181,6 +182,60 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
 <label for="contactMessage">Message</label>
 <textarea id="contactMessage" placeholder="Tell us how we can help you..." required="" rows="5"></textarea>
 </div>
+<div class="form-row">
+<div class="form-group">
+<label for="contactLoanType">What are you looking to finance? (optional)</label>
+<select id="contactLoanType">
+<option value="">Select loan type</option>
+<option value="sba">SBA Loan</option>
+<option value="equipment">Equipment Financing</option>
+<option value="title-loan">Commercial Truck Title Loan</option>
+<option value="working-capital">Working Capital</option>
+<option value="real-estate">Commercial Real Estate</option>
+<option value="line-of-credit">Line of Credit</option>
+<option value="expansion">Business Expansion</option>
+<option value="refinance">Refinance</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label for="contactLoanAmount">How much? (optional)</label>
+<input id="contactLoanAmount" placeholder="Enter amount" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="contactMonthlyRevenue">Monthly revenue (optional)</label>
+<select id="contactMonthlyRevenue">
+<option value="">Monthly Revenue</option>
+<option value="$50,000+">$50,000+</option>
+<option value="$25,000 to $49,999">$25,000 to $49,999</option>
+<option value="$10,000 to $24,999">$10,000 to $24,999</option>
+<option value="$5,000 to $9,999">$5,000 to $9,999</option>
+<option value="Under $5,000">Under $5,000</option>
+</select>
+</div>
+<div class="form-group">
+<label for="contactCreditScore">Credit score (optional)</label>
+<select id="contactCreditScore">
+<option value="">Credit Score</option>
+<option value="800+">800+</option>
+<option value="799-750">799 to 750</option>
+<option value="749-700">749 to 700</option>
+<option value="699-650">699 to 650</option>
+<option value="649-600">649 to 600</option>
+<option value="599-below">599 and below</option>
+</select>
+</div>
+</div>
+<!-- CONSENT: the match.html block, word for word. Legal wording, not editorial copy: never
+     reword it here alone. A change goes through a lawyer and bumps ax-terms-version. -->
+<div class="checkbox-group" style="margin-bottom:16px">
+<label class="checkbox-label" style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.55;cursor:pointer">
+<input id="contactAgreeToTerms" required="" type="checkbox" style="width:auto;flex:none;margin-top:3px"/>
+<span>I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-and-conditions.html" target="_blank">Terms and Conditions</a>, and I consent to receive calls from Axiant Partners at the phone number I provided, including through automated technology, about my inquiry and financing options. Consent is not a condition of any purchase.</span>
+</label>
+</div>
 <button class="btn-primary" type="submit">Send Message</button>
 </form>
 <div class="contact-thank-you" id="contactThankYou" style="display: none">
@@ -301,6 +356,6 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
 </footer>
 <!-- AXIANT-FOOTER:END -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script defer="" src="/script.js?v=202612141200"></script>
+<script defer="" src="/script.js?v=202612151500"></script>
 </body>
 </html>

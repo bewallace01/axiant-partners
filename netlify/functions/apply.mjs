@@ -308,9 +308,8 @@ export default async (req) => {
     }
   };
 
-  let res;
-  try {
-    res = await fetch(CRM_ENDPOINT, {
+  const sendToCrm = (payload) =>
+    fetch(CRM_ENDPOINT, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -318,11 +317,22 @@ export default async (req) => {
         ...(clientIp ? { "x-ax-client-ip": clientIp } : {}),
         ...(clientUa ? { "x-ax-client-ua": clientUa.slice(0, 512) } : {}),
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
       // The CRM route declares maxDuration 30; give up before the function does so
       // a hung upstream returns a clean 504 rather than a platform timeout page.
       signal: AbortSignal.timeout(25_000),
     });
+
+  let res;
+  try {
+    res = await sendToCrm(body);
+    /* A CRM deployed before it knew match_partial answers 400, and the abandoner would
+       be lost. File them the old way instead, tagged so they can still be told apart.
+       Safe to remove once the CRM accepting match_partial is on its main branch. */
+    if (res.status === 400 && body.form_type === "match_partial") {
+      console.warn("[apply] CRM refused match_partial - resending as front_page");
+      res = await sendToCrm({ ...body, form_type: "front_page", lead_type: "match_partial" });
+    }
   } catch (err) {
     console.error("[apply] CRM unreachable:", err?.name || err);
     // The application still happened, so the conversions are still real. Awaited
