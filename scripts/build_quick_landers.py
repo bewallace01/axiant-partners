@@ -10,7 +10,7 @@ path as match.html: OpenAI + Meta pixels, CRM POST via /.netlify/functions/apply
 
 script.js reads these ids with getElementById(...).value and throws if any is
 missing, so every page carries all ten, as hidden inputs where not asked:
-  fullName email phone loanAmount businessName loanType creditScore revenue
+  fullName email phone loanAmount businessName loanType creditScore monthlyRevenue zipCode
   yearsInBusiness equipmentDescription
 plus agreeToTerms, applicationForm, thankYouContainer, referenceNumber,
 newApplication, matchThankYouBackdrop.
@@ -27,7 +27,7 @@ from html import escape
 ROOT = Path(sys.argv[1])
 
 YIB = [  # label shown, value script.js/CRM already use (match.html select values)
-    ("Under 1", "less than 1 year"),
+    ("Under 6 mo", "under 6 months"), ("6-12 mo", "6 to 12 months"),
     ("1-2", "1 to 2"),
     ("3-4", "3 to 4"),
     ("5-6", "5 to 6"),
@@ -281,7 +281,8 @@ BODY = """<body class="v2-body q-body">
 
   <!-- Fields script.js reads that this page does not ask for. -->
   <input type="hidden" id="loanType" value="{loan_type}"/>
-{credit_hidden}  <input type="hidden" id="revenue" value=""/>
+{credit_hidden}  <input type="hidden" id="monthlyRevenue" value=""/>
+  <input type="hidden" id="zipCode" value=""/>
   <input type="hidden" id="yearsInBusiness" value=""/>
   <input type="hidden" id="equipmentDescription" value=""/>
 
