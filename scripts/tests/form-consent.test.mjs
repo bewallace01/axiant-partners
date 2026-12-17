@@ -119,15 +119,16 @@ try {
   /* ── applications, desktop then phone ── */
   for (const [url, size] of [["/match.html", null], ["/match.html", { width: 390, height: 844 }], ["/get-matched/equipment/index.html", null]]) {
     const where = `${url}${size ? " (phone)" : ""}`;
-    const { page, crm, errors } = await open(url, size);
+    const { page, crm, forms, errors } = await open(url, size);
     await page.evaluate(() => {
       const set = (id, v) => { const e = document.getElementById(id); if (!e) return; if (e.tagName === "SELECT") e.selectedIndex = 1; else e.value = v; };
-      set("loanAmount", "50000"); set("loanType"); set("revenue"); set("creditScore"); set("yearsInBusiness", "3");
+      set("loanAmount", "50000"); set("loanType"); set("monthlyRevenue"); set("zipCode", "33432"); set("creditScore"); set("yearsInBusiness", "3");
       set("fullName", "Test Person"); set("email", "t@example.com"); set("phone", "5555550100");
       document.getElementById("phone").dispatchEvent(new Event("blur"));
     });
     await page.waitForTimeout(200);
     check(crm.length === 1 && crm[0].form_type === "match_partial", `${where}: abandoner is match_partial`);
+    check(crm[0]?.zipCode === "33432", `${where}: abandoner carries the ZIP`);
     check(crm[0] && !("termsAccepted" in crm[0]) && !("consent" in crm[0]), `${where}: abandoner carries no consent`);
     await page.evaluate(() => {
       document.getElementById("agreeToTerms").checked = true;
@@ -137,10 +138,28 @@ try {
     await page.waitForTimeout(400);
     const lead = crm[1];
     check(lead?.form_type === "loan_app" && /^AXP-/.test(lead.referenceNumber), `${where}: application follows with its reference`);
+    check(lead?.monthlyRevenue === "Under $10,000" && lead.zipCode === "33432" && !("annualRevenue" in lead), `${where}: revenue by the month, with the ZIP, and nothing called annual`);
+    if (url === "/match.html") { check(forms.at(-1)?.get("monthlyRevenue") === "Under $10,000" && forms.at(-1).get("zipCode") === "33432", `${where}: Netlify copy carries both`); }
     if (url === "/match.html") { agreed(lead, where); check(lead?.smsConsent === true && lead.consent.sms === true, `${where}: SMS choice sent separately`); }
     else check(lead?.consentText === "I agree to the Privacy Policy and Terms and Conditions", `${where}: snapshots ITS shorter wording, not match.html's`);
     if (size) check(lead?.consent?.surface === "mobile_sticky" && /I agree to Privacy Policy/.test(lead.consent.sticky_wording), `${where}: records the sticky bar's shorter label`);
     check(!errors.length, `${where}: no script errors ${errors}`);
+    await page.close();
+  }
+  /* ── a page cached from before the monthly question, with today's script ── */
+  {
+    const { page, crm, errors } = await open("/match.html");
+    await page.evaluate(() => {
+      document.getElementById("zipCode").remove();
+      const r = document.getElementById("monthlyRevenue"); r.id = "revenue"; r.innerHTML = '<option value="$0 to $500,000">x</option>';
+      for (const [id, v] of [["fullName", "Test Person"], ["email", "t@example.com"], ["phone", "5555550100"], ["loanAmount", "50000"]]) document.getElementById(id).value = v;
+      document.getElementById("agreeToTerms").checked = true;
+      document.getElementById("loanForm").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    });
+    await page.waitForTimeout(400);
+    const lead = crm.find((x) => x.form_type === "loan_app");
+    check(lead?.annualRevenue === "$0 to $500,000" && lead.monthlyRevenue === "", "old cached page: still submits, its answer still called annual");
+    check(!errors.length, `old cached page: no script errors ${errors}`);
     await page.close();
   }
 } finally { await browser.close(); server.close(); }
