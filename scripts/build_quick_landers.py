@@ -335,7 +335,7 @@ BODY = """<body class="v2-body q-body">
 
 <footer class="q-foot">
   <div>&copy; 2026 Axiant Partners LLC &middot; <a href="/privacy-policy.html">Privacy</a> &middot; <a href="/terms-and-conditions.html">Terms</a></div>
-  <div>Axiant Partners is a financing brokerage, not a lender. All financing subject to lender approval.</div>
+  <div>Loans are made by Axiant Partners or one of our lending partners. All financing subject to credit approval.</div>
 </footer>
 
 <!-- Page flow. Runs before script.js (deferred), and only touches this page's

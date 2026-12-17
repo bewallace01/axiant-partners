@@ -94,7 +94,7 @@ WAREHOUSE_EQUIPMENT_MAIN = r"""
 BAD_CREDIT_MAIN = r"""
 <p class="article-lead"><strong>Quick answer:</strong> Businesses with challenged personal or business credit still have paths: secured equipment financing, working capital with tighter structures, revenue-based options, and sometimes SBA programs when cash flow and collateral stories are strong enough. The winning approach is to match the <em>right</em> product to the use of funds instead of spraying applications that dent scores further.</p>
 
-<p><em>Important:</em> Axiant Partners is not a lender; we connect businesses with financing sources. Offers depend on underwriting, program rules, and verification. This guide is educational only and not credit, legal, or tax advice.</p>
+<p><em>Important:</em> At Axiant Partners, we lend from our own balance sheet, and when another lender is a better fit for your deal, we bring them in. Offers depend on underwriting, program rules, and verification. This guide is educational only and not credit, legal, or tax advice.</p>
 
 <h2 id="define-bad-credit-in-business-context">What &ldquo;Bad Credit&rdquo; Means for Business Financing</h2>
 <p>Personal FICO is one input among many. Lenders also weigh business credit profiles, recent derogatory events, utilization, tax lien or judgment status, industry risk, time in business, and debt service coverage. A 620 score with spotless bank behavior and strong margins may fare better than a 700 with volatile deposits and thin documentation.</p>

@@ -66,8 +66,10 @@ def dealer_strip(d):
         # others an envelope for "Request a quote" - so the template must
         # not prepend one. It used to, which rendered every chip twice.
         f'<div class="efs-dc"><a class="efs-dbtn" href="{d["phone_href"]}">{d["phone"]}</a>'
-        f'<a class="efs-dbtn" href="{d["website_href"]}" target="_blank" rel="noopener">'
-        f'{d["website"]}</a></div></div>'
+        # a dealer with no website rendered an empty, unlabeled button
+        + (f'<a class="efs-dbtn" href="{d["website_href"]}" target="_blank" rel="noopener">'
+           f'{d["website"]}</a>' if d.get("website_href") and d.get("website") else '')
+        + '</div></div>'
     )
 
 
