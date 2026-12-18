@@ -196,7 +196,7 @@ Disallow: /_marketing/
 Disallow: /_analysis/
 
 Sitemap: https://axiantpartners.com/sitemap.xml
-LLM: https://axiantpartners.com/llms.txt
+# LLM index: https://axiantpartners.com/llms.txt
 Disallow: /_backup-pre-v2-swap/
 Disallow: /_preview/
 Disallow: /_components/

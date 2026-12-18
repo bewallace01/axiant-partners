@@ -1,4 +1,4 @@
-const CACHE_NAME = 'axiant-v18';
+const CACHE_NAME = 'axiant-v19';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -45,9 +45,27 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Cache first for other static assets (styles, images, fonts)
+  // Stylesheets: serve the cached copy at once, refresh it in the background,
+  // so a CSS change reaches returning visitors on their next page load.
+  // (They were cache-first, which pinned returning visitors to the first copy
+  // they ever downloaded: CSS fixes never reached them.)
+  if (event.request.destination === 'style') {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(cache =>
+        cache.match(event.request).then(cached => {
+          const network = fetch(event.request).then(response => {
+            if (response && response.ok) cache.put(event.request, response.clone());
+            return response;
+          }).catch(() => cached);
+          return cached || network;
+        })
+      )
+    );
+    return;
+  }
+
+  // Cache first for images and fonts
   if (
-    event.request.destination === 'style' ||
     event.request.destination === 'image' ||
     event.request.destination === 'font'
   ) {
