@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta name="ax-terms-version" content="2026-12-15">
 <meta content="#0d1f3c" name="theme-color"/>
 <title>Equipment Financing - Quick Match | Axiant Partners</title>
 <meta content="Equipment financing quick match: finance new, used or auction equipment in two quick steps, and a specialist calls you the same day with lender options." name="description"/>
@@ -164,7 +165,8 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
 
   <!-- Fields script.js reads that this page does not ask for. -->
   <input type="hidden" id="loanType" value="equipment"/>
-  <input type="hidden" id="revenue" value=""/>
+  <input type="hidden" id="monthlyRevenue" value=""/>
+  <input type="hidden" id="zipCode" value=""/>
   <input type="hidden" id="yearsInBusiness" value=""/>
   <input type="hidden" id="equipmentDescription" value=""/>
 
@@ -174,7 +176,7 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
       <div class="q-money"><span>$</span><input id="loanAmount" type="text" inputmode="numeric" placeholder="75,000" autocomplete="off" required=""/></div>
     </div>
     <div class="q-group"><label for="qEquipment">What equipment?</label><input id="qEquipment" type="text" placeholder="e.g., skid steer, dump truck, mini excavator" autocomplete="off" required=""/></div>
-    <div class="q-group"><span class="q-label" id="yibLabel">Years in business</span><div class="q-chips q-chips-6" role="group" aria-labelledby="yibLabel" data-required="1" data-for="yearsInBusiness"><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="less than 1 year" aria-pressed="false">Under 1</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="1 to 2" aria-pressed="false">1-2</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="3 to 4" aria-pressed="false">3-4</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="5 to 6" aria-pressed="false">5-6</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="7 to 9" aria-pressed="false">7-9</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="over 10" aria-pressed="false">10+</button></div></div>
+    <div class="q-group"><span class="q-label" id="yibLabel">Years in business</span><div class="q-chips q-chips-6" role="group" aria-labelledby="yibLabel" data-required="1" data-for="yearsInBusiness"><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="under 6 months" aria-pressed="false">Under 6 mo</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="6 to 12 months" aria-pressed="false">6-12 mo</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="1 to 2" aria-pressed="false">1-2</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="3 to 4" aria-pressed="false">3-4</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="5 to 6" aria-pressed="false">5-6</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="7 to 9" aria-pressed="false">7-9</button><button type="button" class="q-chip" data-target="yearsInBusiness" data-value="over 10" aria-pressed="false">10+</button></div></div>
     <div class="q-group"><span class="q-label" id="ficoLabel">Estimated FICO score</span><div class="q-chips q-chips-6" role="group" aria-labelledby="ficoLabel" data-required="1" data-for="creditScore"><button type="button" class="q-chip" data-target="creditScore" data-value="800+" aria-pressed="false">800+</button><button type="button" class="q-chip" data-target="creditScore" data-value="799-750" aria-pressed="false">750-799</button><button type="button" class="q-chip" data-target="creditScore" data-value="749-700" aria-pressed="false">700-749</button><button type="button" class="q-chip" data-target="creditScore" data-value="699-650" aria-pressed="false">650-699</button><button type="button" class="q-chip" data-target="creditScore" data-value="649-600" aria-pressed="false">600-649</button><button type="button" class="q-chip" data-target="creditScore" data-value="599-below" aria-pressed="false">Under 600</button></div><input type="hidden" id="creditScore" value=""/><p class="q-hint">An estimate is fine.</p></div>
     <p class="q-err" id="qErr1">Please answer the questions above to continue.</p>
     <button type="button" class="q-btn" id="qNext">Continue</button>
@@ -313,6 +315,6 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
 
 <!-- EmailJS SDK + the site's shared form handler, exactly as match.html loads them -->
 <script defer="" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" type="text/javascript"></script>
-<script defer="" src="/script.js?v=202611161900"></script>
+<script defer="" src="/script.js?v=202612171700"></script>
 </body>
 </html>
