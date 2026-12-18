@@ -3070,3 +3070,10 @@ header.efs-crumbhead{background:var(--surface);padding:0;margin:0;
 
 /* F-023: phone readability on equipment-for-sale pages: no text under 12px */
 @media (max-width:680px){.efs-eyebrow,.efs-fcard .fe,.efs-chip,.efs-cap,.efs-tbl thead th,.efs-est>label,.efs-est-row label,.efs-est-note,.efs-rr,.efs-note,.efs-hero-in .eb,.efs-jump .lbl,.efs-grouphead .pe,.efs-catseries{font-size:.75rem}}
+
+/* 12/13 contrast (PageSpeed accessibility): link cards with no tone (the homepage
+   services grid and the same untoned grids elsewhere) used accent #2d7fb8 for the
+   heading and behind the white "Learn more" text: 4.34:1, under the 4.5:1 WCAG AA
+   minimum. #2673a8 is the same blue, slightly deeper: 5.12:1. Toned cards and every
+   other use of --accent are unchanged. */
+.cards > a.card:not([data-tone]){--accent:#2673a8}

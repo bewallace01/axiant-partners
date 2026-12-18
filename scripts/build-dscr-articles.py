@@ -190,7 +190,7 @@ def render(a, v, header, footer):
 {related}
 </ul>
 </div>
-<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">Find My Match</a></p>
+<p class="cta-actions cta-actions-left"><a class="btn btn-primary" href="/match.html">See My Options</a></p>
 </div>
 </div>
 </section>

@@ -260,6 +260,16 @@ export default async (req) => {
     return Response.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
+  /* The visitor, as this function sees them. Used for the conversion events below
+     AND forwarded to the CRM, which stores them on the consent record a submission
+     carries (lib/consent/recordWebsiteConsent.ts there). The CRM trusts these two
+     headers only because this request also carries the intake key. */
+  const clientIp =
+    req.headers.get("x-nf-client-connection-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    null;
+  const clientUa = req.headers.get("user-agent") || null;
+
   /* Conversions are reported for completed applications only. Partial captures are
      people who typed a name and left; counting them would teach both optimisers to
      buy abandoners. The reference number doubles as the dedup key, so without one
@@ -278,11 +288,8 @@ export default async (req) => {
       eventId,
       eventTimeSeconds: Math.floor(Date.now() / 1000),
       cookies: parseCookies(req.headers.get("cookie")),
-      ip:
-        req.headers.get("x-nf-client-connection-ip") ||
-        (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
-        null,
-      userAgent: req.headers.get("user-agent") || null,
+      ip: clientIp,
+      userAgent: clientUa,
     };
     conversions = Promise.allSettled([sendMetaConversion(ctx), sendOpenAiConversion(ctx)]);
   }
@@ -301,16 +308,31 @@ export default async (req) => {
     }
   };
 
-  let res;
-  try {
-    res = await fetch(CRM_ENDPOINT, {
+  const sendToCrm = (payload) =>
+    fetch(CRM_ENDPOINT, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-intake-key": key },
-      body: JSON.stringify(body),
+      headers: {
+        "content-type": "application/json",
+        "x-intake-key": key,
+        ...(clientIp ? { "x-ax-client-ip": clientIp } : {}),
+        ...(clientUa ? { "x-ax-client-ua": clientUa.slice(0, 512) } : {}),
+      },
+      body: JSON.stringify(payload),
       // The CRM route declares maxDuration 30; give up before the function does so
       // a hung upstream returns a clean 504 rather than a platform timeout page.
       signal: AbortSignal.timeout(25_000),
     });
+
+  let res;
+  try {
+    res = await sendToCrm(body);
+    /* A CRM deployed before it knew match_partial answers 400, and the abandoner would
+       be lost. File them the old way instead, tagged so they can still be told apart.
+       Safe to remove once the CRM accepting match_partial is on its main branch. */
+    if (res.status === 400 && body.form_type === "match_partial") {
+      console.warn("[apply] CRM refused match_partial - resending as front_page");
+      res = await sendToCrm({ ...body, form_type: "front_page", lead_type: "match_partial" });
+    }
   } catch (err) {
     console.error("[apply] CRM unreachable:", err?.name || err);
     // The application still happened, so the conversions are still real. Awaited
