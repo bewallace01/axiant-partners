@@ -40,3 +40,9 @@
 
 /index.html
   Content-Security-Policy: frame-ancestors https://www.wallacewebworkers.com https://wallacewebworkers.com
+
+/calculator-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/calculator-embed
+  Content-Security-Policy: frame-ancestors *
