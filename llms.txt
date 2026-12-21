@@ -211,6 +211,7 @@ business credit. Each pillar links to a hub of supporting articles.
 ## Reference & data
 
 - [Small business lending statistics 2026](https://axiantpartners.com/small-business-lending-statistics.html): Sourced application/approval rates (Federal Reserve SBCS) and SBA loan volume (SBA FY2025).
+- [Small business funding data](https://axiantpartners.com/small-business-funding-data.html): First-party data from 315 applications on axiantpartners.com (Jun-Dec 2026): median request $30,750, 64% under 650 credit, 76% under $500K revenue; top lender decline reasons cash flow 24%, industry 22%.
 - [Business financing glossary](https://axiantpartners.com/business-financing-glossary/): Definitions of key financing terms.
 - [FAQ](https://axiantpartners.com/faq.html): Common questions about the process.
 - [Contact](https://axiantpartners.com/contact.html): Reach Axiant Partners.
