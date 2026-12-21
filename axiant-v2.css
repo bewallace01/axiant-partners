@@ -3077,3 +3077,8 @@ header.efs-crumbhead{background:var(--surface);padding:0;margin:0;
    minimum. #2673a8 is the same blue, slightly deeper: 5.12:1. Toned cards and every
    other use of --accent are unchanged. */
 .cards > a.card:not([data-tone]){--accent:#2673a8}
+
+/* F-CALC1221: embedded payment calculator (/calculator-embed.html) had no height and rendered ~150px tall. Heights measured 12/21 at article column widths. */
+iframe[src*="calculator-embed"]:not(.embed-preview-iframe){display:block;width:100%;height:1180px;border:0}
+@media (max-width:600px){iframe[src*="calculator-embed"]:not(.embed-preview-iframe){height:1580px}}
+@media (max-width:480px){iframe[src*="calculator-embed"]:not(.embed-preview-iframe){height:1720px}}
