@@ -200,5 +200,18 @@ src="https://www.facebook.com/tr?id=1269109058680441&ev=PageView&noscript=1"/></
   if(form){ form.addEventListener('submit', calc); calc(); }
 })();
 </script>
+<script>
+/* F-EMB1222b: report content height to the host page so the iframe fits it; ask the host to scroll to the results box when it opens */
+(function(){if(window.parent===window)return;var last=0,t,open=false;
+function h(){var m=document.getElementById('axiant-embed-end');if(!m){m=document.createElement('div');m.id='axiant-embed-end';m.setAttribute('aria-hidden','true');m.style.cssText='height:1px;margin:0;padding:0;clear:both';document.body.appendChild(m);}
+var b=Math.ceil(m.getBoundingClientRect().bottom+window.scrollY+(parseFloat(getComputedStyle(document.body).paddingBottom)||0));
+if(b>0&&Math.abs(b-last)>2){last=b;parent.postMessage({axiantEmbedHeight:b},'*');}
+var md=document.querySelector('.calc-results-modal'),bx=document.querySelector('.calc-results-modal-box');
+var now=!!(md&&bx&&getComputedStyle(md).display!=='none');
+if(now&&!open){parent.postMessage({axiantEmbedScroll:Math.max(0,Math.round(bx.getBoundingClientRect().top))},'*');}open=now;}
+function q(){clearTimeout(t);t=setTimeout(h,120);}
+window.addEventListener('load',q);window.addEventListener('resize',q);document.addEventListener('input',q);document.addEventListener('click',q);
+if(window.ResizeObserver)new ResizeObserver(q).observe(document.body);q();})();
+</script>
 </body>
 </html>
