@@ -46,3 +46,15 @@
 
 /calculator-embed
   Content-Security-Policy: frame-ancestors *
+
+/mca-calculator-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/mca-calculator-embed
+  Content-Security-Policy: frame-ancestors *
+
+/dscr-calculator-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/dscr-calculator-embed
+  Content-Security-Policy: frame-ancestors *
