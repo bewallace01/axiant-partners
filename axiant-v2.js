@@ -134,3 +134,22 @@
     });
   });
 })();
+
+/* F-EMB1222b: fit same-site calculator iframes to their content and scroll to the results box (messages from the embed pages) */
+(function () {
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data) return;
+    var f = document.querySelectorAll('iframe[src*="calculator-embed"]');
+    for (var i = 0; i < f.length; i++) {
+      if (f[i].contentWindow !== e.source) continue;
+      if (e.data.axiantEmbedHeight) {
+        var bb = getComputedStyle(f[i]).boxSizing === 'border-box' ? f[i].offsetHeight - f[i].clientHeight : 0;
+        f[i].style.height = Math.min(e.data.axiantEmbedHeight, 4000) + bb + 'px';
+      }
+      if (typeof e.data.axiantEmbedScroll === 'number') {
+        var y = f[i].getBoundingClientRect().top + e.data.axiantEmbedScroll;
+        if (y < 0 || y > window.innerHeight - 120) window.scrollTo({ top: window.pageYOffset + y - 80, behavior: 'smooth' });
+      }
+    }
+  });
+})();
